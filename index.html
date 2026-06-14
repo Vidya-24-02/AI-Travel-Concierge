@@ -1,0 +1,568 @@
+python -m http.server 3000<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voyager — AI-powered Travel Concierge</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <meta name="description" content="Welcome to Voyager, your premium AI-powered travel concierge. Seamlessly search flights, hotels, live weather, and discover places with interactive glassmorphic design.">
+</head>
+<body>
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <svg class="brand-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="12" cy="12" rx="9" ry="5" transform="rotate(-30 12 12)" stroke="url(#logo-grad)" stroke-width="2"/>
+            <circle cx="12" cy="12" r="5" fill="url(#logo-grad-inner)"/>
+            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12" stroke="url(#logo-grad)" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <defs>
+              <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a855f7"/>
+                <stop offset="1" stop-color="#3b82f6"/>
+              </linearGradient>
+              <linearGradient id="logo-grad-inner" x1="7" y1="7" x2="17" y2="17" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#ec4899"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="brand-name">Voyager</span>
+        </div>
+        <button class="menu-toggle-btn" id="menuToggle" aria-label="Toggle Navigation">
+          <svg class="toggle-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- Travel Preferences -->
+        <div class="nav-section">
+          <h3 class="section-title">Travel Preferences</h3>
+          <ul class="pref-list">
+            <li class="pref-item active" data-pref="explorer">
+              <svg class="pref-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+              <span>Explorer</span>
+            </li>
+            <li class="pref-item" data-pref="relaxation">
+              <svg class="pref-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zM9 10V7a3 3 0 0 1 6 0v3H9z"></path>
+              </svg>
+              <span>Relaxation</span>
+            </li>
+            <li class="pref-item" data-pref="adventure">
+              <svg class="pref-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 22h20L12 2zM12 6l7.5 13h-15L12 6z"></path>
+              </svg>
+              <span>Adventure</span>
+            </li>
+            <li class="pref-item" data-pref="culture">
+              <svg class="pref-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 22V4c0-.5.2-1 .6-1.4C5 2.2 5.5 2 6 2h12c.5 0 1 .2 1.4.6.4.4.6.9.6 1.4v18M4 6h16M4 10h16M4 14h16M4 18h16M4 22h16"></path>
+              </svg>
+              <span>Culture</span>
+            </li>
+            <li class="pref-item" data-pref="foodie">
+              <svg class="pref-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+              <span>Foodie</span>
+            </li>
+            <li class="pref-item" data-pref="nightlife">
+              <svg class="pref-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 2h-12a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"></path>
+                <path d="M6 14h12M6 18h12"></path>
+              </svg>
+              <span>Nightlife</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Budget filters -->
+        <div class="nav-section">
+          <div class="budget-filters">
+            <label class="budget-option" id="budget-btn-1">
+              <input type="radio" name="budget" value="budget" checked>
+              <span class="custom-radio"></span>
+              <span class="budget-text">Budget</span>
+              <span class="currency-indicator green">$</span>
+            </label>
+            <label class="budget-option" id="budget-btn-2">
+              <input type="radio" name="budget" value="mid">
+              <span class="custom-radio"></span>
+              <span class="budget-text">Mid-Range</span>
+              <span class="currency-indicator orange">$$</span>
+            </label>
+            <label class="budget-option" id="budget-btn-3">
+              <input type="radio" name="budget" value="luxury">
+              <span class="custom-radio"></span>
+              <span class="budget-text">Luxury</span>
+              <span class="currency-indicator purple">$$$</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="nav-section">
+          <h3 class="section-title">Quick Actions</h3>
+          <div class="quick-actions-grid">
+            <button class="action-grid-btn" id="action-weather" data-target="weather">
+              <svg class="action-grid-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+              <span>Weather</span>
+            </button>
+            <button class="action-grid-btn" id="action-hotels" data-target="hotels">
+              <svg class="action-grid-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 21h18M3 7v1a3 3 0 0 0 6 0V4m0 3v1a3 3 0 0 0 6 0V4m0 3v1a3 3 0 0 0 6 0V4M19 21V10M5 21V10M9 21v-4a2 2 0 0 1 4 0v4"></path>
+              </svg>
+              <span>Hotels</span>
+            </button>
+            <button class="action-grid-btn" id="action-places" data-target="places">
+              <svg class="action-grid-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Places</span>
+            </button>
+            <button class="action-grid-btn" id="action-flights" data-target="flights">
+              <svg class="action-grid-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
+              </svg>
+              <span>Flights</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Session Status Info -->
+      <div class="sidebar-footer">
+        <div class="session-box">
+          <div class="session-header">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <div class="session-meta">
+              <span class="session-label">Current Session</span>
+              <span class="session-details" id="sessionTimer">00:00:00 elapsed</span>
+            </div>
+          </div>
+          <div class="session-tokens">
+            <span id="tokenCounter">2,451</span> tokens used
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header Row -->
+      <header class="main-header">
+        <div class="header-left">
+          <!-- Small hamburger for mobile view, shown when sidebar is hidden -->
+          <button class="mobile-menu-btn" id="mobileMenuOpen" aria-label="Open Menu">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="header-right">
+          <!-- Connection Status -->
+          <div class="status-indicator">
+            <span class="pulse-dot"></span>
+            <span class="status-text" id="connectionStatus">CONNECTING</span>
+          </div>
+
+          <!-- Deploy Button -->
+          <button class="deploy-btn" id="deployBtn">
+            <svg class="rocket-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 16.5c-1.5 1.25-2.5 3.5-2.5 3.5s2.25-1 3.5-2.5M10.5 7.5L3 15M13.5 10.5L21 3M16.5 4.5l3 3M19 9l-7 7M8 12L5 9M12 19l3 3M16.5 13.5l1.5 1.5"/>
+            </svg>
+            <span>Deploy</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Welcome Hero Section -->
+      <section class="welcome-hero">
+        <div class="hero-title-wrap">
+          <svg class="hero-sparkle" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/>
+          </svg>
+          <h1 class="hero-title">Welcome to <span class="gradient-text">Voyager</span></h1>
+        </div>
+        <p class="hero-subtitle">
+          Your AI-powered travel concierge. I can check weather, find attractions, search hotels & flights, and craft personalized itineraries — all in one conversation.
+        </p>
+        <div class="hero-ctas">
+          <button class="btn-primary" id="btnRequestAccess">
+            <span>Request access</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+          <button class="btn-secondary" id="btnWatchBriefing">
+            <div class="play-circle">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+                <polygon points="8 5 19 12 8 19 8 5"></polygon>
+              </svg>
+            </div>
+            <span>Watch the briefing</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Telemetry Dashboard Card -->
+      <section class="telemetry-section">
+        <div class="telemetry-card">
+          <!-- Background Grid / SVG World Map -->
+          <div class="map-container">
+            <svg class="world-map-svg" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Gradients for paths -->
+                <linearGradient id="flight-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8a2be2" stop-opacity="0.2"/>
+                  <stop offset="50%" stop-color="#6f00ff" stop-opacity="0.8"/>
+                  <stop offset="100%" stop-color="#00f2fe" stop-opacity="0.1"/>
+                </linearGradient>
+                <linearGradient id="flight-grad-2" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.1"/>
+                  <stop offset="50%" stop-color="#ff7e5f" stop-opacity="0.8"/>
+                  <stop offset="100%" stop-color="#feb47b" stop-opacity="0.2"/>
+                </linearGradient>
+                <radialGradient id="glow-effect" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#6f00ff" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#6f00ff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Radial glow backdrop on map -->
+              <rect width="1000" height="400" fill="url(#glow-effect)" opacity="0.5"/>
+
+              <!-- Simplified Abstract Map Dots/Paths representing land masses -->
+              <!-- North America -->
+              <path class="map-land" d="M100,80 Q150,60 220,100 T300,120 T250,180 T150,150 Z" />
+              <!-- South America -->
+              <path class="map-land" d="M220,190 Q250,220 280,280 T260,360 T220,300 T200,240 Z" />
+              <!-- Greenland -->
+              <path class="map-land" d="M280,40 Q320,30 350,60 T310,90 Z" />
+              <!-- Eurasia / Africa -->
+              <path class="map-land" d="M450,100 Q550,50 680,60 T850,80 T900,150 T750,180 T600,130 Z" />
+              <path class="map-land" d="M480,180 Q580,200 590,260 T540,350 T480,280 T460,220 Z" />
+              <!-- Australia -->
+              <path class="map-land" d="M780,280 Q850,270 880,310 T800,350 T750,310 Z" />
+
+              <!-- Animated Flight Paths -->
+              <path class="flight-path flight-path-1" id="flightPath1" d="M200,120 Q400,60 600,120 T800,110" />
+              <path class="flight-path flight-path-2" id="flightPath2" d="M260,250 Q450,180 520,240 T780,310" />
+              <path class="flight-path flight-path-3" id="flightPath3" d="M520,300 Q650,220 720,110" />
+
+              <!-- Plane Icons / Dots moving along paths -->
+              <g class="plane-container">
+                <circle r="4" fill="#00f2fe" class="plane-dot">
+                  <animateMotion dur="16s" repeatCount="indefinite" path="M200,120 Q400,60 600,120 T800,110" />
+                </circle>
+              </g>
+              <g class="plane-container">
+                <circle r="4" fill="#ff7e5f" class="plane-dot">
+                  <animateMotion dur="12s" repeatCount="indefinite" path="M260,250 Q450,180 520,240 T780,310" />
+                </circle>
+              </g>
+              <g class="plane-container">
+                <circle r="4" fill="#a855f7" class="plane-dot">
+                  <animateMotion dur="9s" repeatCount="indefinite" path="M520,300 Q650,220 720,110" />
+                </circle>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Telemetry Content Overlay -->
+          <div class="telemetry-content">
+            <div class="telemetry-left">
+              <div class="system-status-header">
+                <span class="status-title">ALL SYSTEMS</span>
+                <h2 class="status-headline">NOMINAL</h2>
+              </div>
+              <div class="status-shield-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 11 11 13 15 9"></polyline>
+                </svg>
+              </div>
+
+              <div class="telemetry-metrics">
+                <div class="metric-row">
+                  <span class="metric-label">Live request/sec</span>
+                  <span class="metric-value" id="valLiveRequests">12.4</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Global latency</span>
+                  <span class="metric-value" id="valLatency">128ms</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Uptime</span>
+                  <span class="metric-value green">99.98%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="telemetry-right">
+              <div class="total-requests">
+                <h3 class="requests-number" id="valRequestsToday">142,418</h3>
+                <span class="requests-label">Requests Today</span>
+                <span class="requests-trend"><span class="trend-arrow">↑</span> <span id="valTrendPercent">18.2%</span> vs yesterday</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Feature Dashboard Panels (Hidden by default, slides down when card/action clicked) -->
+      <section class="active-dashboard-widget" id="activeWidgetPanel" style="display: none;">
+        <div class="widget-panel-header">
+          <div class="widget-title-wrap">
+            <span class="widget-icon-box" id="activeWidgetIcon">
+              <!-- Dynamically populated -->
+            </span>
+            <h3 class="widget-panel-title" id="activeWidgetTitle">Widget Panel</h3>
+          </div>
+          <button class="widget-close-btn" id="closeWidgetBtn" aria-label="Close panel">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="widget-panel-content" id="activeWidgetContent">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- 4 Quick Actions Feature Grid -->
+      <section class="features-grid">
+        <!-- Weather Card -->
+        <div class="feature-card card-weather" id="card-weather-btn">
+          <div class="card-glow"></div>
+          <div class="card-icon-box">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              <circle cx="12" cy="12" r="4"></circle>
+            </svg>
+          </div>
+          <h3 class="card-title">Live Weather</h3>
+          <p class="card-desc">Real-time conditions & 5-day forecasts for any city worldwide</p>
+          <div class="card-action-btn-wrap">
+            <button class="card-action-btn circle-blue" aria-label="View Weather">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Places Card -->
+        <div class="feature-card card-places" id="card-places-btn">
+          <div class="card-glow"></div>
+          <div class="card-icon-box">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <h3 class="card-title">Discover Places</h3>
+          <p class="card-desc">Attractions, restaurants, museums & hidden gems with ratings</p>
+          <div class="card-action-btn-wrap">
+            <button class="card-action-btn circle-purple" aria-label="Discover Places">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Flights Card -->
+        <div class="feature-card card-flights" id="card-flights-btn">
+          <div class="card-glow"></div>
+          <div class="card-icon-box">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
+            </svg>
+          </div>
+          <h3 class="card-title">Search Flights</h3>
+          <p class="card-desc">Find the best flights, compare prices & get real-time status</p>
+          <div class="card-action-btn-wrap">
+            <button class="card-action-btn circle-orange" aria-label="Search Flights">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hotels Card -->
+        <div class="feature-card card-hotels" id="card-hotels-btn">
+          <div class="card-glow"></div>
+          <div class="card-icon-box">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 21h18M3 7v1a3 3 0 0 0 6 0V4m0 3v1a3 3 0 0 0 6 0V4m0 3v1a3 3 0 0 0 6 0V4M19 21V10M5 21V10M9 21v-4a2 2 0 0 1 4 0v4"></path>
+            </svg>
+          </div>
+          <h3 class="card-title">Find Hotels</h3>
+          <p class="card-desc">Top-rated hotels, deals & personalized recommendations</p>
+          <div class="card-action-btn-wrap">
+            <button class="card-action-btn circle-teal" aria-label="Find Hotels">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Chat History Box (Appears when user submits queries) -->
+      <section class="chat-container-panel" id="chatContainerPanel" style="display: none;">
+        <div class="chat-history-header">
+          <div class="chat-title-info">
+            <span class="chat-dot"></span>
+            <span>Concierge Conversation</span>
+          </div>
+          <button class="chat-clear-btn" id="clearChatBtn">Clear</button>
+        </div>
+        <div class="chat-messages-box" id="chatMessagesBox">
+          <!-- Messages appear here -->
+        </div>
+      </section>
+
+      <!-- Bottom Chat Bar -->
+      <section class="prompt-bar-section">
+        <form class="prompt-form" id="promptForm">
+          <div class="prompt-input-container">
+            <div class="prompt-sparkle-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/>
+              </svg>
+            </div>
+            <input 
+              type="text" 
+              class="prompt-input" 
+              id="promptInput" 
+              placeholder="Where would you like to go? Ask me anything about travel..." 
+              autocomplete="off"
+              required
+            >
+            <button type="submit" class="prompt-submit-btn" id="promptSubmitBtn" aria-label="Send Query">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <!-- 1. Request Access Modal -->
+  <div class="modal-overlay" id="requestAccessModal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Request Beta Access</h3>
+        <button class="modal-close" id="closeRequestAccess">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Join the select circle testing Voyager Concierge. Enter your details below, and our systems will queue your application.</p>
+        <form id="betaForm" class="modal-form">
+          <div class="form-group">
+            <label for="beta-name">Full Name</label>
+            <input type="text" id="beta-name" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label for="beta-email">Email Address</label>
+            <input type="email" id="beta-email" required placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label for="beta-pref">Primary Travel Style</label>
+            <select id="beta-pref">
+              <option value="explorer">Explorer</option>
+              <option value="relaxation">Relaxation</option>
+              <option value="adventure">Adventure</option>
+              <option value="culture">Culture</option>
+              <option value="foodie">Foodie</option>
+              <option value="nightlife">Nightlife</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary form-submit-btn">Submit Application</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Watch Briefing Modal -->
+  <div class="modal-overlay" id="briefingModal" style="display: none;">
+    <div class="modal-card video-card">
+      <div class="modal-header">
+        <h3>Voyager System Briefing</h3>
+        <button class="modal-close" id="closeBriefing">&times;</button>
+      </div>
+      <div class="modal-body video-body">
+        <!-- Mock video environment -->
+        <div class="mock-video-player">
+          <div class="video-overlay-play">
+            <div class="play-btn-huge">
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor">
+                <polygon points="8 5 19 12 8 19 8 5"></polygon>
+              </svg>
+            </div>
+            <span>Play System Overview (2:14)</span>
+          </div>
+          <!-- Canvas or decorative representation of a travel network visualizing flights and connections -->
+          <div class="video-visualization">
+            <div class="grid-lines"></div>
+            <div class="pulse-ring ring-l"></div>
+            <div class="pulse-ring ring-m"></div>
+            <div class="pulse-ring ring-s"></div>
+            <div class="telemetry-stream">
+              <div class="stream-line">> INITIALIZING STREAM...</div>
+              <div class="stream-line">> SECURE LINK CONFIGURED</div>
+              <div class="stream-line">> LATENCY: 128ms</div>
+              <div class="stream-line">> COGNITIVE CONCIERGE ENGINE v1.4.2</div>
+              <div class="stream-line">> PREPARING DISCOVERY VECTORS...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="widgets.js"></script>
+  <script src="chat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
